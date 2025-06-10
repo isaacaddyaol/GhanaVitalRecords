@@ -125,7 +125,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const registration = await storage.createBirthRegistration({
         ...registrationData,
         registrarId: req.user.id,
-        paymentAmount: "30.00", // GHS 30.00 as shown in design
       });
       
       res.status(201).json(registration);
@@ -172,7 +171,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const registration = await storage.createDeathRegistration({
         ...registrationData,
         registrarId: req.user.id,
-        paymentAmount: "30.00", // GHS 30.00 as shown in design
       });
       
       res.status(201).json(registration);
