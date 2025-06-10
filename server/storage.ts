@@ -92,7 +92,9 @@ export class DatabaseStorage implements IStorage {
         town: registration.town,
         district: registration.district,
         fatherName: registration.fatherName,
+        fatherGhanaCardNumber: registration.fatherGhanaCardNumber,
         motherName: registration.motherName,
+        motherGhanaCardNumber: registration.motherGhanaCardNumber,
         paymentAmount: "30.00"
       })
       .returning();

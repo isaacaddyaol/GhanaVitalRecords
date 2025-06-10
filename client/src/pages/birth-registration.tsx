@@ -25,7 +25,9 @@ const birthRegistrationSchema = z.object({
   town: z.string().min(1, "Town is required"),
   district: z.string().min(1, "District is required"),
   fatherName: z.string().min(1, "Father's name is required"),
+  fatherGhanaCardNumber: z.string().min(1, "Father's Ghana Card number is required"),
   motherName: z.string().min(1, "Mother's name is required"),
+  motherGhanaCardNumber: z.string().min(1, "Mother's Ghana Card number is required"),
 });
 
 type BirthRegistrationData = z.infer<typeof birthRegistrationSchema>;
@@ -179,29 +181,57 @@ export default function BirthRegistration() {
               <div className="border-t pt-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Parent Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <Label htmlFor="fatherName">Father's Full Name</Label>
-                    <Input
-                      id="fatherName"
-                      placeholder="Enter father's name"
-                      className="focus:ring-ghana-red focus:border-ghana-red"
-                      {...form.register("fatherName")}
-                    />
-                    {form.formState.errors.fatherName && (
-                      <p className="mt-1 text-sm text-red-600">{form.formState.errors.fatherName.message}</p>
-                    )}
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="fatherName">Father's Full Name</Label>
+                      <Input
+                        id="fatherName"
+                        placeholder="Enter father's name"
+                        className="focus:ring-ghana-red focus:border-ghana-red"
+                        {...form.register("fatherName")}
+                      />
+                      {form.formState.errors.fatherName && (
+                        <p className="mt-1 text-sm text-red-600">{form.formState.errors.fatherName.message}</p>
+                      )}
+                    </div>
+                    <div>
+                      <Label htmlFor="fatherGhanaCardNumber">Father's Ghana Card Number</Label>
+                      <Input
+                        id="fatherGhanaCardNumber"
+                        placeholder="GHA-XXXXXXXXX-X"
+                        className="focus:ring-ghana-red focus:border-ghana-red"
+                        {...form.register("fatherGhanaCardNumber")}
+                      />
+                      {form.formState.errors.fatherGhanaCardNumber && (
+                        <p className="mt-1 text-sm text-red-600">{form.formState.errors.fatherGhanaCardNumber.message}</p>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <Label htmlFor="motherName">Mother's Full Name</Label>
-                    <Input
-                      id="motherName"
-                      placeholder="Enter mother's name"
-                      className="focus:ring-ghana-red focus:border-ghana-red"
-                      {...form.register("motherName")}
-                    />
-                    {form.formState.errors.motherName && (
-                      <p className="mt-1 text-sm text-red-600">{form.formState.errors.motherName.message}</p>
-                    )}
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="motherName">Mother's Full Name</Label>
+                      <Input
+                        id="motherName"
+                        placeholder="Enter mother's name"
+                        className="focus:ring-ghana-red focus:border-ghana-red"
+                        {...form.register("motherName")}
+                      />
+                      {form.formState.errors.motherName && (
+                        <p className="mt-1 text-sm text-red-600">{form.formState.errors.motherName.message}</p>
+                      )}
+                    </div>
+                    <div>
+                      <Label htmlFor="motherGhanaCardNumber">Mother's Ghana Card Number</Label>
+                      <Input
+                        id="motherGhanaCardNumber"
+                        placeholder="GHA-XXXXXXXXX-X"
+                        className="focus:ring-ghana-red focus:border-ghana-red"
+                        {...form.register("motherGhanaCardNumber")}
+                      />
+                      {form.formState.errors.motherGhanaCardNumber && (
+                        <p className="mt-1 text-sm text-red-600">{form.formState.errors.motherGhanaCardNumber.message}</p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

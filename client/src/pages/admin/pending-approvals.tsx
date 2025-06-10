@@ -22,6 +22,10 @@ interface Registration {
   deceasedLastName?: string;
   dateOfBirth?: string;
   dateOfDeath?: string;
+  fatherName?: string;
+  fatherGhanaCardNumber?: string;
+  motherName?: string;
+  motherGhanaCardNumber?: string;
   region: string;
   town: string;
   district: string;
@@ -259,7 +263,31 @@ export default function PendingApprovals() {
                                   </div>
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-4">
+                                {selectedRegistration.type === "birth" && (
+                                  <div className="border-t pt-4">
+                                    <Label className="font-medium text-lg mb-3 block">Parent Information</Label>
+                                    <div className="grid grid-cols-2 gap-4">
+                                      <div>
+                                        <Label className="font-medium">Father's Name</Label>
+                                        <p>{selectedRegistration.fatherName}</p>
+                                      </div>
+                                      <div>
+                                        <Label className="font-medium">Father's Ghana Card</Label>
+                                        <p className="font-mono">{selectedRegistration.fatherGhanaCardNumber}</p>
+                                      </div>
+                                      <div>
+                                        <Label className="font-medium">Mother's Name</Label>
+                                        <p>{selectedRegistration.motherName}</p>
+                                      </div>
+                                      <div>
+                                        <Label className="font-medium">Mother's Ghana Card</Label>
+                                        <p className="font-mono">{selectedRegistration.motherGhanaCardNumber}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+
+                                <div className="grid grid-cols-3 gap-4 border-t pt-4">
                                   <div>
                                     <Label className="font-medium">Region</Label>
                                     <p>{selectedRegistration.region}</p>

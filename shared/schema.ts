@@ -38,7 +38,9 @@ export const birthRegistrations = pgTable("birth_registrations", {
   
   // Parent information
   fatherName: text("father_name").notNull(),
+  fatherGhanaCardNumber: text("father_ghana_card_number").notNull(),
   motherName: text("mother_name").notNull(),
+  motherGhanaCardNumber: text("mother_ghana_card_number").notNull(),
   
   // Registration details
   certificateNumber: text("certificate_number").unique(),
@@ -116,6 +118,9 @@ export const birthRegistrationSchema = createInsertSchema(birthRegistrations).om
   biometricData: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  fatherGhanaCardNumber: z.string().min(1, "Father's Ghana Card number is required"),
+  motherGhanaCardNumber: z.string().min(1, "Mother's Ghana Card number is required"),
 });
 
 export const deathRegistrationSchema = createInsertSchema(deathRegistrations).omit({
