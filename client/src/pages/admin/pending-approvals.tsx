@@ -236,7 +236,7 @@ export default function PendingApprovals() {
                                     <p className="capitalize">{selectedRegistration.type}</p>
                                   </div>
                                 </div>
-                                
+
                                 <div className="grid grid-cols-2 gap-4">
                                   <div>
                                     <Label className="font-medium">
@@ -324,7 +324,7 @@ export default function PendingApprovals() {
                             )}
                           </DialogContent>
                         </Dialog>
-                        
+
                         <Button
                           variant="ghost"
                           size="sm"
@@ -334,7 +334,7 @@ export default function PendingApprovals() {
                         >
                           <Check className="h-4 w-4" />
                         </Button>
-                        
+
                         <Button
                           variant="ghost"
                           size="sm"

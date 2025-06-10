@@ -124,6 +124,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const registration = await storage.createBirthRegistration({
         ...registrationData,
+        dateOfBirth: new Date(registrationData.dateOfBirth),
         registrarId: req.user.id,
       });
       
@@ -170,6 +171,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const registration = await storage.createDeathRegistration({
         ...registrationData,
+        dateOfBirth: new Date(registrationData.dateOfBirth),
+        dateOfDeath: new Date(registrationData.dateOfDeath),
         registrarId: req.user.id,
       });
       

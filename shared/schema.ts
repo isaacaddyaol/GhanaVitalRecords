@@ -119,6 +119,7 @@ export const birthRegistrationSchema = createInsertSchema(birthRegistrations).om
   createdAt: true,
   updatedAt: true,
 }).extend({
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
   fatherGhanaCardNumber: z.string().min(1, "Father's Ghana Card number is required"),
   motherGhanaCardNumber: z.string().min(1, "Mother's Ghana Card number is required"),
 });
@@ -134,6 +135,9 @@ export const deathRegistrationSchema = createInsertSchema(deathRegistrations).om
   biometricData: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
+  dateOfDeath: z.string().min(1, "Date of death is required"),
 });
 
 // Types
