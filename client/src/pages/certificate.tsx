@@ -124,12 +124,16 @@ export default function CertificatePage() {
               {/* Mock IdCard */}
               <div className="border-2 border-ghana-gold bg-white p-6 rounded-lg print:shadow-none">
                 <div className="text-center mb-6">
-                  <div className="h-12 w-12 ghana-gradient rounded-full mx-auto mb-2 flex items-center justify-center">
-                    <IdCard className="h-6 w-6 text-white" />
+                  <div className="h-16 w-16 mx-auto mb-2 flex items-center justify-center">
+                    <img 
+                      src="https://bdr.gov.gh/storage/2018/10/coa-logo-web-1.png" 
+                      alt="Ghana Coat of Arms" 
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   <h4 className="font-bold text-ghana-dark text-lg">REPUBLIC OF GHANA</h4>
                   <p className="text-sm text-gray-600 uppercase tracking-wide">
-                    {type === "birth" ? "Birth IdCard" : "Death IdCard"}
+                    {type === "birth" ? "Birth Certificate" : "Death Certificate"}
                   </p>
                 </div>
 

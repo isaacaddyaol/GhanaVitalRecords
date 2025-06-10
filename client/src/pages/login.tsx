@@ -49,8 +49,12 @@ export default function LoginPage() {
       <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
         <div className="mx-auto w-full max-w-sm lg:w-96">
           <div className="text-center mb-8">
-            <div className="mx-auto h-16 w-16 ghana-gradient rounded-full flex items-center justify-center mb-4">
-              <IdCard className="h-8 w-8 text-white" />
+            <div className="mx-auto h-20 w-20 mb-4 flex items-center justify-center">
+              <img 
+                src="https://bdr.gov.gh/storage/2018/10/coa-logo-web-1.png" 
+                alt="Ghana Coat of Arms" 
+                className="h-full w-full object-contain"
+              />
             </div>
             <h2 className="text-3xl font-bold text-ghana-dark">Ghana Vital Records</h2>
             <p className="mt-2 text-sm text-gray-600">Registration Management System</p>

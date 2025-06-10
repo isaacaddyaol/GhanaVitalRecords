@@ -79,8 +79,12 @@ export function AdminSidebar({ activeSection, onSectionChange }: AdminSidebarPro
     <div className="w-64 bg-white shadow-lg h-full flex flex-col">
       <div className="p-6">
         <div className="flex items-center">
-          <div className="h-10 w-10 ghana-gradient rounded-lg flex items-center justify-center mr-3">
-            <IdCard className="h-6 w-6 text-white" />
+          <div className="h-10 w-10 mr-3 flex items-center justify-center">
+            <img 
+              src="https://bdr.gov.gh/storage/2018/10/coa-logo-web-1.png" 
+              alt="Ghana Coat of Arms" 
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <h2 className="font-bold text-ghana-dark">Admin Panel</h2>
