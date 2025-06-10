@@ -7,19 +7,39 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
-export async function apiRequest(method: string, url: string, data?: any) {
-  const token = localStorage.getItem("auth_token");
+export async function apiRequest(
+  method: "GET" | "POST" | "PUT" | "DELETE",
+  url: string,
+  data?: any,
+  customHeaders?: Record<string, string | undefined>
+): Promise<Response> {
+  const token = localStorage.getItem("token");
+
+  const headers: Record<string, string> = {
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+
+  // Handle custom headers
+  if (customHeaders) {
+    Object.entries(customHeaders).forEach(([key, value]) => {
+      if (value !== undefined) {
+        headers[key] = value;
+      }
+    });
+  }
+
+  // Set content type for non-FormData requests
+  if (!(data instanceof FormData) && !customHeaders?.['Content-Type']) {
+    headers["Content-Type"] = "application/json";
+  }
 
   const config: RequestInit = {
     method,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token && { "Authorization": `Bearer ${token}` }),
-    },
+    headers,
   };
 
-  if (data) {
-    config.body = JSON.stringify(data);
+  if (data && method !== "GET") {
+    config.body = data instanceof FormData ? data : JSON.stringify(data);
   }
 
   const response = await fetch(url, config);

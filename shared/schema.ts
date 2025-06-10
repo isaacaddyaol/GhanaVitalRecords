@@ -23,35 +23,38 @@ export const users = pgTable("users", {
 export const birthRegistrations = pgTable("birth_registrations", {
   id: serial("id").primaryKey(),
   registrarId: integer("registrar_id").notNull().references(() => users.id),
-  
+
   // Child information
   childFirstName: text("child_first_name").notNull(),
   childLastName: text("child_last_name").notNull(),
   dateOfBirth: timestamp("date_of_birth").notNull(),
   gender: text("gender").notNull(),
   placeOfBirth: text("place_of_birth").notNull(),
-  
+
   // Location information
   region: text("region").notNull(),
   town: text("town").notNull(),
   district: text("district").notNull(),
-  
+
   // Parent information
   fatherName: text("father_name").notNull(),
   fatherGhanaCardNumber: text("father_ghana_card_number").notNull(),
   motherName: text("mother_name").notNull(),
   motherGhanaCardNumber: text("mother_ghana_card_number").notNull(),
-  
+
   // Registration details
   certificateNumber: text("certificate_number").unique(),
   qrCode: text("qr_code"),
   status: text("status").default("pending"), // 'pending' | 'approved' | 'rejected'
   paymentStatus: text("payment_status").default("pending"), // 'pending' | 'completed' | 'failed'
   paymentAmount: decimal("payment_amount", { precision: 10, scale: 2 }),
-  
+
   // Biometric data (stored as JSON)
   biometricData: jsonb("biometric_data"),
-  
+
+  // Documents (stored as JSON array)
+  documents: jsonb("documents"),
+
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -60,7 +63,7 @@ export const birthRegistrations = pgTable("birth_registrations", {
 export const deathRegistrations = pgTable("death_registrations", {
   id: serial("id").primaryKey(),
   registrarId: integer("registrar_id").notNull().references(() => users.id),
-  
+
   // Deceased information
   deceasedFirstName: text("deceased_first_name").notNull(),
   deceasedLastName: text("deceased_last_name").notNull(),
@@ -69,27 +72,30 @@ export const deathRegistrations = pgTable("death_registrations", {
   gender: text("gender").notNull(),
   causeOfDeath: text("cause_of_death").notNull(),
   placeOfDeath: text("place_of_death").notNull(),
-  
+
   // Location information
   region: text("region").notNull(),
   town: text("town").notNull(),
   district: text("district").notNull(),
-  
+
   // Informant information
   informantName: text("informant_name").notNull(),
   informantRelation: text("informant_relation").notNull(),
   informantContact: text("informant_contact").notNull(),
-  
+
   // Registration details
   certificateNumber: text("certificate_number").unique(),
   qrCode: text("qr_code"),
   status: text("status").default("pending"), // 'pending' | 'approved' | 'rejected'
   paymentStatus: text("payment_status").default("pending"), // 'pending' | 'completed' | 'failed'
   paymentAmount: decimal("payment_amount", { precision: 10, scale: 2 }),
-  
+
   // Biometric data (stored as JSON)
   biometricData: jsonb("biometric_data"),
-  
+
+  // Documents (stored as JSON array)
+  documents: jsonb("documents"),
+
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -118,6 +124,7 @@ export const birthRegistrationSchema = createInsertSchema(birthRegistrations).om
   biometricData: true,
   createdAt: true,
   updatedAt: true,
+  documents: true, // Added documents here
 }).extend({
   dateOfBirth: z.string().min(1, "Date of birth is required"),
   fatherGhanaCardNumber: z.string().min(1, "Father's Ghana Card number is required"),
@@ -135,6 +142,7 @@ export const deathRegistrationSchema = createInsertSchema(deathRegistrations).om
   biometricData: true,
   createdAt: true,
   updatedAt: true,
+  documents: true, // Added documents here
 }).extend({
   dateOfBirth: z.string().min(1, "Date of birth is required"),
   dateOfDeath: z.string().min(1, "Date of death is required"),

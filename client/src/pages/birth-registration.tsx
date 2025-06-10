@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Navbar } from "@/components/layout/navbar";
 import { ProgressSteps } from "@/components/registration/progress-steps";
 import { LocationSelector } from "@/components/registration/location-selector";
+import { DocumentUpload } from "@/components/registration/document-upload";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -28,6 +29,12 @@ const birthRegistrationSchema = z.object({
   fatherGhanaCardNumber: z.string().min(1, "Father's Ghana Card number is required"),
   motherName: z.string().min(1, "Mother's name is required"),
   motherGhanaCardNumber: z.string().min(1, "Mother's Ghana Card number is required"),
+  documents: z.array(z.object({
+    name: z.string(),
+    type: z.string(),
+    size: z.number(),
+    url: z.string()
+  })).min(3, "At least 3 documents are required").max(5, "Maximum 5 documents allowed"),
 });
 
 type BirthRegistrationData = z.infer<typeof birthRegistrationSchema>;
@@ -49,6 +56,7 @@ export default function BirthRegistration() {
       district: "",
       fatherName: "",
       motherName: "",
+      documents: [],
     },
   });
 
@@ -234,6 +242,16 @@ export default function BirthRegistration() {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Document Upload */}
+              <div className="border-t pt-6">
+                <DocumentUpload
+                  onDocumentsChange={(documents) => {
+                    form.setValue("documents", documents);
+                  }}
+                  error={form.formState.errors.documents?.message}
+                />
               </div>
 
               <div className="flex justify-end pt-6">
