@@ -13,8 +13,19 @@ export default function CertificatePage() {
   const [, setLocation] = useLocation();
 
   const { data: registration, isLoading } = useQuery({
-    queryKey: [`/api/registrations/${type}/${id}`],
-    enabled: !!type && !!id,
+    queryKey: ["/api/registrations", type, parseInt(id)],
+    queryFn: async () => {
+      const token = localStorage.getItem("auth_token");
+      const response = await fetch(`/api/registrations/${type}/${id}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch registration");
+      }
+      return response.json();
+    },
   });
 
   if (isLoading) {
@@ -50,7 +61,7 @@ export default function CertificatePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      
+
       <div className="max-w-4xl mx-auto py-6">
         <ProgressSteps currentStep={4} />
 
@@ -72,18 +83,18 @@ export default function CertificatePage() {
           <Card>
             <CardContent className="p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-6">IdCard Details</h3>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                   <span className="font-medium text-gray-700">IdCard Number</span>
                   <span className="font-bold text-ghana-red">{registration.certificateNumber}</span>
                 </div>
-                
+
                 <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                   <span className="font-medium text-gray-700">Issue Date</span>
                   <span>{new Date().toLocaleDateString()}</span>
                 </div>
-                
+
                 <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
                   <span className="font-medium text-gray-700">Status</span>
                   <Badge className="bg-green-100 text-green-800">Valid</Badge>
@@ -109,7 +120,7 @@ export default function CertificatePage() {
           <Card>
             <CardContent className="p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-6">IdCard Preview</h3>
-              
+
               {/* Mock IdCard */}
               <div className="border-2 border-ghana-gold bg-white p-6 rounded-lg print:shadow-none">
                 <div className="text-center mb-6">
@@ -121,7 +132,7 @@ export default function CertificatePage() {
                     {type === "birth" ? "Birth IdCard" : "Death IdCard"}
                   </p>
                 </div>
-                
+
                 <div className="space-y-3 text-sm">
                   {type === "birth" ? (
                     <>
@@ -197,7 +208,7 @@ export default function CertificatePage() {
                     </>
                   )}
                 </div>
-                
+
                 <div className="border-t mt-6 pt-4 text-center">
                   <p className="text-xs text-gray-500">IdCard No: {registration.certificateNumber}</p>
                   <p className="text-xs text-gray-500 mt-1">Issued: {new Date().toLocaleDateString()}</p>

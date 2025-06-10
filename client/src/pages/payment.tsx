@@ -50,8 +50,19 @@ export default function Payment() {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>("");
 
   const { data: registration, isLoading } = useQuery({
-    queryKey: [`/api/registrations/${type}/${id}`],
-    enabled: !!type && !!id,
+    queryKey: ["/api/registrations", type, parseInt(id)],
+    queryFn: async () => {
+      const token = localStorage.getItem("auth_token");
+      const response = await fetch(`/api/registrations/${type}/${id}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch registration");
+      }
+      return response.json();
+    },
   });
 
   const form = useForm<PaymentFormData>({
@@ -118,7 +129,7 @@ export default function Payment() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      
+
       <div className="max-w-4xl mx-auto py-6">
         <ProgressSteps currentStep={3} />
 
@@ -128,7 +139,7 @@ export default function Payment() {
             <Card>
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-ghana-dark mb-6">Payment Information</h2>
-                
+
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   {/* Payment Methods */}
                   <div>
@@ -178,7 +189,7 @@ export default function Payment() {
                           {...form.register("cardNumber")}
                         />
                       </div>
-                      
+
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <Label htmlFor="expiryDate">Expiry Date</Label>
@@ -199,7 +210,7 @@ export default function Payment() {
                           />
                         </div>
                       </div>
-                      
+
                       <div>
                         <Label htmlFor="cardholderName">Cardholder Name</Label>
                         <Input
@@ -253,7 +264,7 @@ export default function Payment() {
             <Card>
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
-                
+
                 <div className="space-y-3">
                   <div className="flex justify-between">
                     <span className="text-gray-600">

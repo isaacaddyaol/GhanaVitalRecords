@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -20,7 +19,12 @@ export default function Verification() {
   const { data: registration, isLoading, error } = useQuery({
     queryKey: [`/api/registrations/${registrationType}/${registrationId}`],
     queryFn: async () => {
-      const response = await apiRequest("GET", `/api/registrations/${registrationType}/${registrationId}`);
+      const token = localStorage.getItem("auth_token");
+      const response = await apiRequest("GET", `/api/registrations/${registrationType}/${registrationId}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      });
       if (!response.ok) {
         throw new Error("Failed to fetch registration");
       }
@@ -108,7 +112,7 @@ export default function Verification() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      
+
       <div className="max-w-4xl mx-auto py-6">
         <ProgressSteps currentStep={2} />
 
