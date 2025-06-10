@@ -81,7 +81,10 @@ export class DatabaseStorage implements IStorage {
   async createBirthRegistration(registration: Omit<InsertBirthRegistration, 'registrarId'> & { registrarId: number }): Promise<BirthRegistration> {
     const [newRegistration] = await db
       .insert(birthRegistrations)
-      .values(registration)
+      .values({
+        ...registration,
+        paymentAmount: "30.00"
+      })
       .returning();
     return newRegistration;
   }
@@ -137,7 +140,7 @@ export class DatabaseStorage implements IStorage {
   async createDeathRegistration(registration: Omit<InsertDeathRegistration, 'registrarId'> & { registrarId: number }): Promise<DeathRegistration> {
     const [newRegistration] = await db
       .insert(deathRegistrations)
-      .values(registration)
+      .values([registration])
       .returning();
     return newRegistration;
   }

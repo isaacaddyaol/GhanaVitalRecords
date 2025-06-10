@@ -112,11 +112,10 @@ export const birthRegistrationSchema = createInsertSchema(birthRegistrations).om
   qrCode: true,
   status: true,
   paymentStatus: true,
+  paymentAmount: true,
   biometricData: true,
   createdAt: true,
   updatedAt: true,
-}).extend({
-  paymentAmount: z.string().transform(val => parseFloat(val)),
 });
 
 export const deathRegistrationSchema = createInsertSchema(deathRegistrations).omit({
@@ -126,11 +125,10 @@ export const deathRegistrationSchema = createInsertSchema(deathRegistrations).om
   qrCode: true,
   status: true,
   paymentStatus: true,
+  paymentAmount: true,
   biometricData: true,
   createdAt: true,
   updatedAt: true,
-}).extend({
-  paymentAmount: z.string().transform(val => parseFloat(val)),
 });
 
 // Types
