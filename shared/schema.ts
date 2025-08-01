@@ -1,10 +1,10 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal, jsonb } from "drizzle-orm/pg-core";
+import { sqliteTable, text, integer, real, blob } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // Users table
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
+export const users = sqliteTable("users", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email").notNull().unique(),
@@ -14,20 +14,20 @@ export const users = pgTable("users", {
   region: text("region"),
   town: text("town"),
   district: text("district"),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  isActive: integer("is_active", { mode: 'boolean' }).default(true),
+  createdAt: integer("created_at", { mode: 'timestamp' }).default(Date.now),
+  updatedAt: integer("updated_at", { mode: 'timestamp' }).default(Date.now),
 });
 
 // Birth registrations table
-export const birthRegistrations = pgTable("birth_registrations", {
-  id: serial("id").primaryKey(),
+export const birthRegistrations = sqliteTable("birth_registrations", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   registrarId: integer("registrar_id").notNull().references(() => users.id),
 
   // Child information
   childFirstName: text("child_first_name").notNull(),
   childLastName: text("child_last_name").notNull(),
-  dateOfBirth: timestamp("date_of_birth").notNull(),
+  dateOfBirth: integer("date_of_birth", { mode: 'timestamp' }).notNull(),
   gender: text("gender").notNull(),
   placeOfBirth: text("place_of_birth").notNull(),
 
@@ -47,28 +47,28 @@ export const birthRegistrations = pgTable("birth_registrations", {
   qrCode: text("qr_code"),
   status: text("status").default("pending"), // 'pending' | 'approved' | 'rejected'
   paymentStatus: text("payment_status").default("pending"), // 'pending' | 'completed' | 'failed'
-  paymentAmount: decimal("payment_amount", { precision: 10, scale: 2 }),
+  paymentAmount: real("payment_amount"),
 
-  // Biometric data (stored as JSON)
-  biometricData: jsonb("biometric_data"),
+  // Biometric data (stored as JSON text)
+  biometricData: text("biometric_data"),
 
-  // Documents (stored as JSON array)
-  documents: jsonb("documents"),
+  // Documents (stored as JSON text)
+  documents: text("documents"),
 
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  createdAt: integer("created_at", { mode: 'timestamp' }).default(Date.now),
+  updatedAt: integer("updated_at", { mode: 'timestamp' }).default(Date.now),
 });
 
 // Death registrations table
-export const deathRegistrations = pgTable("death_registrations", {
-  id: serial("id").primaryKey(),
+export const deathRegistrations = sqliteTable("death_registrations", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   registrarId: integer("registrar_id").notNull().references(() => users.id),
 
   // Deceased information
   deceasedFirstName: text("deceased_first_name").notNull(),
   deceasedLastName: text("deceased_last_name").notNull(),
-  dateOfBirth: timestamp("date_of_birth").notNull(),
-  dateOfDeath: timestamp("date_of_death").notNull(),
+  dateOfBirth: integer("date_of_birth", { mode: 'timestamp' }).notNull(),
+  dateOfDeath: integer("date_of_death", { mode: 'timestamp' }).notNull(),
   gender: text("gender").notNull(),
   causeOfDeath: text("cause_of_death").notNull(),
   placeOfDeath: text("place_of_death").notNull(),
@@ -88,16 +88,16 @@ export const deathRegistrations = pgTable("death_registrations", {
   qrCode: text("qr_code"),
   status: text("status").default("pending"), // 'pending' | 'approved' | 'rejected'
   paymentStatus: text("payment_status").default("pending"), // 'pending' | 'completed' | 'failed'
-  paymentAmount: decimal("payment_amount", { precision: 10, scale: 2 }),
+  paymentAmount: real("payment_amount"),
 
-  // Biometric data (stored as JSON)
-  biometricData: jsonb("biometric_data"),
+  // Biometric data (stored as JSON text)
+  biometricData: text("biometric_data"),
 
-  // Documents (stored as JSON array)
-  documents: jsonb("documents"),
+  // Documents (stored as JSON text)
+  documents: text("documents"),
 
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  createdAt: integer("created_at", { mode: 'timestamp' }).default(Date.now),
+  updatedAt: integer("updated_at", { mode: 'timestamp' }).default(Date.now),
 });
 
 // Zod schemas for validation

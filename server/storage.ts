@@ -73,7 +73,7 @@ export class DatabaseStorage implements IStorage {
   async updateUserStatus(id: number, isActive: boolean): Promise<void> {
     await db
       .update(users)
-      .set({ isActive, updatedAt: new Date() })
+      .set({ isActive, updatedAt: Date.now() })
       .where(eq(users.id, id));
   }
 
@@ -128,7 +128,7 @@ export class DatabaseStorage implements IStorage {
       .update(birthRegistrations)
       .set({ 
         ...data,
-        updatedAt: new Date()
+        updatedAt: Date.now()
       })
       .where(eq(birthRegistrations.id, id));
   }
@@ -136,7 +136,7 @@ export class DatabaseStorage implements IStorage {
   async updateBirthRegistrationStatus(id: number, status: string): Promise<void> {
     await db
       .update(birthRegistrations)
-      .set({ status, updatedAt: new Date() })
+      .set({ status, updatedAt: Date.now() })
       .where(eq(birthRegistrations.id, id));
   }
 
@@ -200,7 +200,7 @@ export class DatabaseStorage implements IStorage {
       .update(deathRegistrations)
       .set({ 
         ...data,
-        updatedAt: new Date()
+        updatedAt: Date.now()
       })
       .where(eq(deathRegistrations.id, id));
   }
@@ -208,7 +208,7 @@ export class DatabaseStorage implements IStorage {
   async updateDeathRegistrationStatus(id: number, status: string): Promise<void> {
     await db
       .update(deathRegistrations)
-      .set({ status, updatedAt: new Date() })
+      .set({ status, updatedAt: Date.now() })
       .where(eq(deathRegistrations.id, id));
   }
 
